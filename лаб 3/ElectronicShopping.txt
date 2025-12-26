@@ -1,0 +1,88 @@
+package Lab3;
+
+public class ElectronicShopping {
+    private String storeName;
+    private String productName;
+    private String country;
+    private String paymentType;
+    private double purchaseAmount;
+    private String saleDate;
+    private String buyerName;
+
+    public ElectronicShopping() {
+    }
+
+    public ElectronicShopping(String storeName, String productName, String country,
+                              String paymentType, double purchaseAmount, String saleDate,
+                              String buyerName) {
+        this.storeName = storeName;
+        this.productName = productName;
+        this.country = country;
+        this.paymentType = paymentType;
+        this.purchaseAmount = purchaseAmount;
+        this.saleDate = saleDate;
+        this.buyerName = buyerName;
+    }
+
+    public String getStoreName() {
+        return storeName;
+    }
+
+    public void setStoreName(String storeName) {
+        this.storeName = storeName;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getPaymentType() {
+        return paymentType;
+    }
+
+    public void setPaymentType(String paymentType) {
+        this.paymentType = paymentType;
+    }
+
+    public double getPurchaseAmount() {
+        return purchaseAmount;
+    }
+
+    public void setPurchaseAmount(double purchaseAmount) {
+        this.purchaseAmount = purchaseAmount;
+    }
+
+    public String getSaleDate() {
+        return saleDate;
+    }
+
+    public void setSaleDate(String saleDate) {
+        this.saleDate = saleDate;
+    }
+
+    public String getBuyerName() {
+        return buyerName;
+    }
+
+    public void setBuyerName(String buyerName) {
+        this.buyerName = buyerName;
+    }
+
+    public String toString() {
+        return "Магазин: " + storeName + ", Товар: " + productName + ", Страна: " + country +
+               ", Оплата: " + paymentType + ", Сумма: " + purchaseAmount +
+               ", Дата продажи: " + saleDate + ", Покупатель: " + buyerName;
+    }
+}

@@ -1,0 +1,13 @@
+package Lab4;
+
+public class MainPet {
+    public static void main(String[] args) {
+        PetStore store = new PetStore();
+        store.add(new Cat("Барсик", 3));
+        store.add(new Dog("Шарик", 5));
+        store.add(new Fish("Немо", 1));
+
+        System.out.println(store);
+        store.makeAllSounds();
+    }
+}

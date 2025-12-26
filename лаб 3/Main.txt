@@ -1,0 +1,22 @@
+package Lab3;
+
+public class Main {
+    public static void main(String[] args) {
+        GroupElectronicShopping shopGroup = new GroupElectronicShopping();
+        shopGroup.setUniqueNumber(16);
+
+        shopGroup.add(new ElectronicShopping("TechStore", "Laptop", "USA", "Card", 1200.50, "15.12.2025", "Иванов И.И."));
+        shopGroup.add(new ElectronicShopping("GadgetShop", "Smartphone", "China", "Cash", 800.00, "16.12.2025", "Петров П.П."));
+        shopGroup.add(new ElectronicShopping("Electronix", "Tablet", "Germany", "Card", 450.75, "17.12.2025", "Сидоров С.С."));
+
+        System.out.println(shopGroup);
+
+        shopGroup.sortByPurchaseAmount();
+        System.out.println("После сортировки по сумме покупки:");
+        System.out.println(shopGroup);
+
+        shopGroup.deleteByProductName("Smartphone");
+        System.out.println("После удаления товара Smartphone:");
+        System.out.println(shopGroup);
+    }
+}

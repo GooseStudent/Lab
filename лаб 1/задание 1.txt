@@ -1,0 +1,12 @@
+public class Lab1_16_1 {
+    public static void main(String[] args) {
+
+        double x = Double.parseDouble(args[0]);
+        double y = Double.parseDouble(args[1]);
+
+        if (x + y > 20) {
+            System.out.println(3 * x * x);
+            System.out.println(y * y * y);
+        }
+    }
+}

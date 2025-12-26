@@ -1,0 +1,20 @@
+public class Lab1_16_2 {
+    public static void main(String[] args) {
+
+        double a = Double.parseDouble(args[0]);
+        double b = Double.parseDouble(args[1]);
+
+        double max, min;
+
+        if (a > b) {
+            max = a;
+            min = b;
+        } else {
+            max = b;
+            min = a;
+        }
+
+        double d = (max * max * max * max * max - 3.2 * min) / (1 + min);
+        System.out.println(d);
+    }
+}

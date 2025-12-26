@@ -1,0 +1,9 @@
+package Lab4;
+
+public class MainComplex {
+    public static void main(String[] args) {
+        ComplexNumber c = new ComplexNumber(1.0, 2.0);
+        System.out.println("Комплексное число: " + c);
+        System.out.println("Косинус: " + c.cos());
+    }
+}

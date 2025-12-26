@@ -1,0 +1,18 @@
+package Lab4_3;
+
+public class Main {
+    public static void main(String[] args) {
+        // Создаем 3D-точку
+        Point3D p = new Point3D(1, 2, 3);
+        System.out.println(p); // (1,2,3)
+
+        // Меняем координаты только x и y (z сбросится на 0)
+        p.setLocation(5, 6);   
+        System.out.println(p); // (5,6,0)
+
+        // Меняем все координаты и масштабируем
+        p.setLocation(7, 8, 9);
+        p.scale(2);
+        System.out.println(p); // (14,16,18)
+    }
+}

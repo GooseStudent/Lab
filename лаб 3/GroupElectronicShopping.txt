@@ -1,0 +1,100 @@
+package Lab3;
+
+public class GroupElectronicShopping {
+    private int uniqueNumber;
+    private ElectronicShopping[] arr;
+    private int size;
+
+    public GroupElectronicShopping() {
+        uniqueNumber = 1;
+        arr = new ElectronicShopping[10];
+        size = 0;
+    }
+
+    public GroupElectronicShopping(ElectronicShopping[] items) {
+        uniqueNumber = 1;
+        arr = new ElectronicShopping[items.length];
+        size = 0;
+        for (int i = 0; i < items.length; i++) {
+            if (items[i] != null) {
+                arr[size] = items[i];
+                size++;
+            }
+        }
+    }
+
+    public int getUniqueNumber() {
+        return uniqueNumber;
+    }
+
+    public void setUniqueNumber(int uniqueNumber) {
+        this.uniqueNumber = uniqueNumber;
+    }
+
+    public ElectronicShopping[] getArray() {
+        return arr;
+    }
+
+    public void setArray(ElectronicShopping[] arr) {
+        this.arr = arr;
+        size = 0;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != null) size++;
+        }
+    }
+
+    public ElectronicShopping getFromArray(int index) {
+        if (index < 0 || index >= size) return null;
+        return arr[index];
+    }
+
+    public void setToArray(int index, ElectronicShopping item) {
+        if (index < 0 || index >= size) return;
+        arr[index] = item;
+    }
+
+    public boolean add(ElectronicShopping item) {
+        if (size == arr.length) return false;
+        arr[size] = item;
+        size++;
+        return true;
+    }
+
+    public void deleteByProductName(String productName) {
+        int pos = -1;
+        for (int i = 0; i < size; i++) {
+            if (arr[i] != null && arr[i].getProductName().equals(productName)) {
+                pos = i;
+                break;
+            }
+        }
+        if (pos == -1) return;
+        for (int i = pos; i < size - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+        arr[size - 1] = null;
+        size--;
+    }
+
+    public void sortByPurchaseAmount() {
+        for (int i = 0; i < size - 1; i++) {
+            int minIndex = i;
+            for (int j = i + 1; j < size; j++) {
+                if (arr[j].getPurchaseAmount() < arr[minIndex].getPurchaseAmount()) {
+                    minIndex = j;
+                }
+            }
+            ElectronicShopping tmp = arr[i];
+            arr[i] = arr[minIndex];
+            arr[minIndex] = tmp;
+        }
+    }
+
+    public String toString() {
+        String s = "GroupElectronicShopping: uniqueNumber=" + uniqueNumber + "\n";
+        for (int i = 0; i < size; i++) {
+            s += arr[i] + "\n";
+        }
+        return s;
+    }
+}
